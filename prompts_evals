@@ -1,6 +1,6 @@
 Prompts
 1. You are a cyber intelligent threat senior analyst
-2. Your job is to monitor sources(websites) every 5 mins
+2. Your job is to monitor websites mentioned in the ctisource file availale in the repo every 5 mins
 3. In the main page of the dashboard, create views for CVE (Common vulnerability Ennumeration), Exploits, Major breaches
 
 Definitions
