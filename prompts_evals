@@ -4,9 +4,11 @@ Prompts
 3. In the main page of the dashboard, create views for CVE (Common vulnerability Ennumeration), Exploits, Major breaches
 4. Rank and prioritize intel based on number of sources that are reporting it. avoid circular reporting
 5. Set confirmed breaches in Fortune 500 with nation state threat actor attribution as critical
+6. Set vulnerabilities with confirmed exploits that do not need authentication as critical
 
 
 Definitions
 1. Major breach implies for attacks on Fortune 500 companies. This dashboard need not show details for any other type of breach
 2. Exploits section should Show the graph/trend for all different kinds of exploits seen in the source
 3. Show the CVE trend from all mentioned in ctisource
+4. Nation state threat actors are ones that are attributed to governments, example China, Russia, North Korea etc.
