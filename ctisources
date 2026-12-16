@@ -1,0 +1,24 @@
+Government
+1. CISA (https://www.cisa.gov/news-events/cybersecurity-advisories) (US): joint advisories and the Known Exploited Vulnerabilities (KEV) catalog
+2. NCSC (https://www.ncsc.gov.uk) (UK): alerts, threat reports, and nation-state attribution
+3. FBI IC3 (https://www.ic3.gov) (US): ransomware and fraud trends, industry alerts
+4. ASD's ACSC (https://www.cyber.gov.au) (Australia): alerts and practical mitigation guidance
+
+Technology providers
+
+5. Mandiant / Google Threat Intelligence (https://cloud.google.com/blog/topics/threat-intelligence): APT tracking, zero-days, and incident response findings
+6. Palo Alto Unit 42 (https://unit42.paloaltonetworks.com): malware analysis and threat actor profiles, often with IOCs
+7. Huntress (https://www.huntress.com/blog): hands-on intrusion write-ups, especially attacks on small and mid-sized businesses
+8. Microsoft Threat Intelligence (https://www.microsoft.com/en-us/security/blog): identity, cloud, and Windows threats, with hunting queries
+9. CrowdStrike (https://www.crowdstrike.com/en-us/blog): adversary profiles and eCrime trends
+10. Cisco Talos (https://blog.talosintelligence.com): malware research and vulnerability disclosures
+
+News and blogs
+
+11. BleepingComputer (https://www.bleepingcomputer.com): fast coverage of breaches and ransomware
+12. The DFIR Report (https://thedfirreport.com): in-depth intrusion case studies with IOCs and ATT&CK mappings
+13. The Record (https://therecord.media): policy, nation-state, and cybercrime reporting
+14. The Hacker News (https://thehackernews.com): high-volume daily coverage
+15. SANS Internet Storm Center (https://isc.sans.edu): daily practitioner diaries on live attack activity
+
+
