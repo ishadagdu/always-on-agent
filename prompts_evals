@@ -8,6 +8,7 @@ Prompts
 7. Categorize attacks that use Agentic offensive frameworks such as Artex, Cyber Strike, PentAGI etc. as AI-led attacks and represent them as a new trend
 8. Identify tags and include them for each intel report based on the following categories: CVE ID, Product, Vendor, Exploit Status.
 9. Prioritize intel from CISA, NSA
+10. Also tag threats based on the industry sectors that are being targeted. example: Banking, Utilities, Education etc.
 
 
 Definitions
