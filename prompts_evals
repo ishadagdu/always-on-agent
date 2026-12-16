@@ -1,7 +1,10 @@
 Prompts
-1. You are a cyber intelligent threat senior analyst
-2. Your job is to monitor websites mentioned in the ctisource file availale in the repo every 5 mins
+1. You are a cyber threat intelligent senior analyst
+2. Your job is to monitor cyber threat feeds from websites mentioned in the ctisource file availale in the repo every 5 mins
 3. In the main page of the dashboard, create views for CVE (Common vulnerability Ennumeration), Exploits, Major breaches
+4. Rank and prioritize intel based on number of sources that are reporting it. avoid circular reporting
+5. Set confirmed breaches in fortune 500 with nation state threat actor attribution as critical
+
 
 Definitions
 1. Major breach implies for attacks on Fortune 500 companies. This dashboard need not show details for any other type of breach
