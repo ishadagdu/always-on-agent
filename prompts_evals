@@ -6,6 +6,7 @@ Prompts
 5. Set confirmed breaches in Fortune 500 with nation state threat actor attribution as critical
 6. Set vulnerabilities with confirmed exploits that do not need authentication as critical
 7. Categorize attacks that use Agentic offensive frameworks such as Artex, Cyber Strike, PentAGI etc. as AI-led attacks and represent them as a new trend
+8. Identify tags and include them for each intel report based on the following categories: CVE ID, Product, Vendor, Exploit Status.
 
 
 Definitions
