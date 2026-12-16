@@ -6,3 +6,4 @@ Prompts
 Definitions
 1. Major breach implies for attacks on Fortune 500 companies. This dashboard need not show details for any other type of breach
 2. Exploits section should Show the graph/trend for all different kinds of exploits seen in the source
+3. Show the CVE trend from all mentioned in ctisource
