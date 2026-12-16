@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter</title>
+<link rel="preload" href="/static/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" id="favicon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="appbar">
+  <a class="brand" href="#overview" aria-label="Hunter overview">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5 18.5 10 12 16.5 5.5 10Z" fill="currentColor"/><path d="M3 20.5h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
+    <span>Hunter</span>
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#incidents" data-tab="incidents">Incidents <span class="badge" id="nav-open" hidden></span></a>
+    <a href="#sources" data-tab="sources">Sources &amp; agent <span class="dot-warn" id="nav-warn" hidden aria-label="needs attention"></span></a>
+  </nav>
+  <div class="live">
+    <span id="live" class="live-pill" role="status"><i aria-hidden="true"></i><span id="live-text">Connecting…</span></span>
+    <button id="assist-toggle" class="btn ghost assist-toggle" type="button" aria-controls="assist" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3.5 4.5h13v8.5H9l-4 3v-3H3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 6.6 12.1 8.75 10 10.9 7.9 8.75Z" fill="currentColor"/></svg>
+      Ask Hunter</button>
+    <button id="run-now" class="btn" type="button">Check now</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ overview -->
+  <section id="view-overview" class="view" aria-labelledby="ov-title">
+    <div class="band">
+      <div class="ov-tools">
+        <label class="inline">Period
+          <select id="window">
+            <option value="1">Last 24 hours</option>
+            <option value="3">Last 3 days</option>
+            <option value="7" selected>Last 7 days</option>
+            <option value="14">Last 14 days</option>
+          </select>
+        </label>
+        <button id="mark-seen" class="btn ghost" type="button">Mark all as seen</button>
+      </div>
+      <section class="verdict" id="verdict" aria-live="polite" aria-labelledby="ov-title">
+        <div class="v-mark" id="v-mark" aria-hidden="true"></div>
+        <h1 id="ov-title" class="v-head">Checking…</h1>
+        <p id="ov-sub" class="v-sub">Loading the latest incidents.</p>
+      </section>
+      <div class="gauges" id="kpis" aria-label="Key figures"></div>
+      <div class="sys-health" id="health" aria-label="System health"></div>
+      <figure class="ribbon" aria-labelledby="ribbon-cap">
+        <figcaption id="ribbon-cap"><span>The last 24 hours of watching</span><span class="hint" id="ribbon-key"></span></figcaption>
+        <div id="ribbon" class="ribbon-plot"></div>
+      </figure>
+    </div>
+
+    <div class="row row-main">
+      <section class="attn-block" aria-labelledby="h-attn">
+        <header class="panel-head"><h2 id="h-attn">Needs attention</h2><a href="#incidents" id="see-open" class="more">See all open incidents</a></header>
+        <ol id="attention" class="attention"></ol>
+      </section>
+      <section class="panel" aria-labelledby="h-pipe">
+        <header class="panel-head"><h2 id="h-pipe">Incident status</h2></header>
+        <div id="pipeline" class="pipeline"></div>
+        <div id="claude-panel" class="claude-panel"></div>
+      </section>
+    </div>
+
+    <div class="row row-charts">
+      <section class="panel" aria-labelledby="h-time">
+        <header class="panel-head"><h2 id="h-time">New incidents by day</h2><div class="legend" id="sev-legend"></div></header>
+        <div id="timeline" class="timeline" role="img" aria-label="Stacked bars of new incidents per day, split by severity"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-cat">
+        <header class="panel-head"><h2 id="h-cat">Threat categories</h2><span class="hint">Select one to see its incidents</span></header>
+        <div id="categories" class="hbars"></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="h-act">
+      <header class="panel-head"><h2 id="h-act">Latest updates</h2></header>
+      <ul id="activity" class="activity"></ul>
+    </section>
+  </section>
+
+  <!-- ============================================================ incidents -->
+  <section id="view-incidents" class="view" aria-label="Incidents" hidden>
+    <div class="split">
+      <div class="list-pane">
+        <div class="list-head">
+          <h1>Incidents <span class="count" id="q-count"></span></h1>
+          <button type="button" class="link" id="clear-filters" hidden>Clear filters</button>
+        </div>
+        <div class="filters">
+          <input id="f-q" type="search" placeholder="Search titles, CVEs, threat actors, sources" aria-label="Search incidents">
+          <select id="f-status" aria-label="Filter by status">
+            <option value="open">Open (new or investigating)</option>
+            <option value="">Any status</option>
+            <option value="new">New</option><option value="investigating">Investigating</option>
+            <option value="mitigated">Mitigated</option><option value="closed">Closed</option>
+          </select>
+          <select id="f-cat" aria-label="Filter by category"><option value="">All categories</option></select>
+          <div class="chips" id="f-sev" role="group" aria-label="Filter by severity"></div>
+          <label class="check"><input type="checkbox" id="f-new"> Unseen since my last visit</label>
+          <label class="check"><input type="checkbox" id="f-kev"> KEV deadline within 7 days</label>
+          <label class="check"><input type="checkbox" id="f-noise"> Include non-threat items</label>
+        </div>
+        <div class="table-wrap">
+          <table class="incidents">
+            <thead><tr><th scope="col">Severity</th><th scope="col">Incident</th><th scope="col" class="c-status">Status</th><th scope="col" class="c-upd">Updated</th></tr></thead>
+            <tbody id="q-body"><tr><td colspan="4" class="empty">Loading incidents…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="scrim" id="scrim" hidden></div>
+      <aside class="detail" id="detail" aria-label="Incident detail" tabindex="-1">
+        <div class="placeholder"><p>Select an incident to see its triage, next steps and mitigations.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================ sources & agent -->
+  <section id="view-sources" class="view" aria-label="Sources and agent" hidden>
+    <div class="page-head"><div><h1>Sources &amp; agent</h1><p class="lede" id="src-lede"></p></div></div>
+    <div class="row row-agent">
+      <section class="panel" aria-labelledby="h-agent">
+        <header class="panel-head"><h2 id="h-agent">Collection</h2></header>
+        <dl class="facts" id="agent-facts"></dl>
+      </section>
+      <section class="panel" aria-labelledby="h-claude">
+        <header class="panel-head"><h2 id="h-claude">Claude triage and assistant</h2></header>
+        <dl class="facts" id="claude-facts"></dl>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="h-src">
+      <header class="panel-head"><h2 id="h-src">Sources</h2><span class="hint" id="src-summary"></span></header>
+      <div class="table-wrap"><table class="plain-table" id="src-table">
+        <thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Last successful check</th><th class="r">Articles, 7 days</th></tr></thead><tbody></tbody>
+      </table></div>
+    </section>
+    <section class="panel" aria-labelledby="h-runs">
+      <header class="panel-head"><h2 id="h-runs">Check history</h2><span class="hint">Select a row to read its log</span></header>
+      <div class="table-wrap"><table class="plain-table" id="runs-table">
+        <thead><tr><th>Started</th><th>Result</th><th class="r">New articles</th><th class="r">New incidents</th><th class="r">Updated incidents</th><th class="r">Took</th></tr></thead><tbody></tbody>
+      </table></div>
+    </section>
+  </section>
+</main>
+
+<!-- ============================================================ assistant -->
+<aside id="assist" class="assist" aria-labelledby="as-title" hidden>
+  <header class="as-head">
+    <div>
+      <h2 id="as-title">Ask Hunter</h2>
+      <p class="as-model" id="as-model">Answers from Hunter's data</p>
+    </div>
+    <div class="as-tools">
+      <button type="button" class="btn ghost small" id="as-new">New chat</button>
+      <button type="button" class="as-close" id="as-close" aria-label="Close the assistant">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <div class="as-ctx" id="as-ctx" hidden></div>
+  <div class="as-log" id="as-log" aria-live="polite" aria-relevant="additions"></div>
+  <form class="as-compose" id="as-form">
+    <label class="sr" for="as-input">Message Hunter</label>
+    <textarea id="as-input" rows="1" maxlength="8000" placeholder="Ask about an incident, a CVE, or what to do next"></textarea>
+    <button type="submit" class="btn as-send" id="as-send">Send</button>
+  </form>
+  <p class="as-hint" id="as-hint">Enter sends, Shift+Enter adds a line. Hunter reads incident data but can't change it.</p>
+</aside>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
